@@ -2,20 +2,18 @@
  * Arquivo: InteractiveObject.js
  *
  * Responsabilidade:
- * Representar qualquer objeto da cena
- * que o jogador pode investigar.
+ * Representar objetos clicáveis da aventura.
  *
- * Exemplos futuros:
+ * Exemplos:
  * - portas;
  * - gavetas;
  * - livros;
- * - chaves;
  * - pistas;
- * - mecanismos de puzzle.
+ * - mecanismos.
  *
- * Atualmente:
- * - Usa um quadrado temporário.
- * - Exibe uma mensagem ao clicar.
+ * Agora:
+ * - Aceita mensagens.
+ * - Aceita ações personalizadas.
  */
 
 
@@ -26,28 +24,32 @@ export default class InteractiveObject {
      * Recebe:
      *
      * scene:
-     * A cena onde o objeto será criado.
+     * Cena onde o objeto existe.
      *
      * x, y:
-     * Posição do objeto.
+     * Posição.
      *
-     * message:
-     * Texto mostrado ao investigar.
+     * config:
+     * Configurações do objeto.
      */
-    constructor(scene, x, y, message) {
+    constructor(scene, x, y, config) {
 
 
         this.scene = scene;
 
-        this.message = message;
+
+        this.message = config.message;
+
+
+        this.action = config.action;
 
 
 
         /*
-         * Cria uma representação temporária.
+         * Representação temporária.
          *
-         * Futuramente será substituído
-         * por uma imagem.
+         * Futuramente:
+         * sprite/imagem.
          */
         this.sprite = scene.add.rectangle(
             x,
@@ -59,25 +61,39 @@ export default class InteractiveObject {
 
 
 
-        /*
-         * Torna o objeto clicável.
-         */
         this.sprite.setInteractive();
 
 
 
-        /*
-         * Quando o jogador clicar:
-         * chama o sistema de diálogo da cena.
-         */
         this.sprite.on(
             "pointerdown",
             () => {
 
 
-                scene.dialogue.show(
-                    this.message
-                );
+                /*
+                 * Se existir uma ação especial,
+                 * executa ela.
+                 */
+                if (this.action) {
+
+
+                    this.action();
+
+
+                }
+                else {
+
+
+                    /*
+                     * Caso contrário,
+                     * apenas mostra mensagem.
+                     */
+                    scene.dialogue.show(
+                        this.message
+                    );
+
+
+                }
 
 
             }

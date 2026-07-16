@@ -98,21 +98,99 @@ export default class GameScene extends Phaser.Scene {
 
         new InteractiveObject(
             this,
-            centerX,
+            centerX - 200,
             centerY,
-            "Você encontrou um objeto estranho. Talvez isso seja importante..."
+            {
+
+                message:
+                    "Uma gaveta antiga.",
+
+
+                action: () => {
+
+
+                    if (
+                        !this.gameState.hasItem("chave")
+                    ) {
+
+
+                        this.gameState.addItem(
+                            "chave"
+                        );
+
+
+                        this.dialogue.show(
+                            "Você encontrou uma chave enferrujada."
+                        );
+
+
+                    }
+                    else {
+
+
+                        this.dialogue.show(
+                            "A gaveta está vazia."
+                        );
+
+
+                    }
+
+
+                }
+
+            }
         );
 
 
 
+        new InteractiveObject(
+            this,
+            centerX + 200,
+            centerY,
+            {
 
-        
-        this.gameState.addItem("chave");
+                message:
+                    "Uma porta trancada.",
 
 
-        console.log(
-            this.gameState.inventory
+                action: () => {
+
+
+                    if (
+                        this.gameState.hasItem("chave")
+                    ) {
+
+
+                        this.gameState.setFlag(
+                            "portaAberta",
+                            true
+                        );
+
+
+                        this.dialogue.show(
+                            "A chave abriu a porta!"
+                        );
+
+
+                    }
+                    else {
+
+
+                        this.dialogue.show(
+                            "A porta está trancada."
+                        );
+
+
+                    }
+
+
+                }
+
+            }
         );
+
+
+
 
 
     }
