@@ -20,6 +20,7 @@
 import Phaser from "phaser";
 
 import DialogueSystem from "../systems/DialogueSystem";
+import InteractiveObject from "../objects/InteractiveObject";
 
 
 export default class GameScene extends Phaser.Scene {
@@ -93,40 +94,11 @@ export default class GameScene extends Phaser.Scene {
 
 
 
-        /*
-         * Criamos um objeto temporário.
-         *
-         * Futuramente isso será:
-         * - uma chave;
-         * - uma porta;
-         * - um quadro;
-         * - qualquer elemento da cena.
-         */
-        const object = this.add.rectangle(
+        new InteractiveObject(
+            this,
             centerX,
             centerY,
-            100,
-            100,
-            0xffffff
-        );
-
-
-        // Torna o objeto clicável.
-        object.setInteractive();
-
-
-
-        object.on(
-            "pointerdown",
-            () => {
-
-
-                this.dialogue.show(
-                    "Você encontrou um objeto estranho. Talvez isso seja importante..."
-                );
-
-
-            }
+            "Você encontrou um objeto estranho. Talvez isso seja importante..."
         );
 
 
