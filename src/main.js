@@ -12,6 +12,8 @@
 import Phaser from "phaser";
 
 import BootScene from "./scenes/BootScene";
+import PreloadScene from "./scenes/PreloadScene";
+import MenuScene from "./scenes/MenuScene";
 
 
 const config = {
@@ -47,8 +49,10 @@ const config = {
 
     // Cenas disponíveis no jogo.
     scene: [
-        BootScene
-    ]
+      BootScene,
+      PreloadScene,
+      MenuScene
+  ]
 };
 
 

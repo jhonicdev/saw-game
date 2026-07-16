@@ -47,30 +47,9 @@ export default class BootScene extends Phaser.Scene {
     // Método executado quando a cena termina de ser criada.
     create() {
 
-        // Obtém a largura e altura atuais da área do jogo.
-        //
-        // Assim, se no futuro mudarmos a resolução,
-        // o código continua funcionando.
-        const centerX = this.cameras.main.width / 2;
-        const centerY = this.cameras.main.height / 2;
+        // Após a inicialização básica, encaminha o jogo
+        // para a cena responsável pelo carregamento de recursos.
+        this.scene.start("PreloadScene");
 
-
-        // Cria o título usando o centro calculado.
-        const title = this.add.text(
-            centerX,
-            centerY,
-            "SAW GAME",
-            {
-                fontSize: "48px",
-                fill: "#ffffff"
-            }
-        );
-
-
-        // Define o ponto de referência do texto como o centro.
-        //
-        // Sem isso, o Phaser considera o canto superior esquerdo
-        // do texto como posição inicial.
-        title.setOrigin(0.5);
     }
 }
