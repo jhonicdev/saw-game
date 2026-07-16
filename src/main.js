@@ -14,6 +14,7 @@ import Phaser from "phaser";
 import BootScene from "./scenes/BootScene";
 import PreloadScene from "./scenes/PreloadScene";
 import MenuScene from "./scenes/MenuScene";
+import StorySelectScene from "./scenes/StorySelectScene";
 
 
 const config = {
@@ -51,7 +52,8 @@ const config = {
     scene: [
       BootScene,
       PreloadScene,
-      MenuScene
+      MenuScene,
+      StorySelectScene,
   ]
 };
 

@@ -5,11 +5,13 @@
  * Exibir o menu principal do jogo.
  *
  * Atualmente:
- * - Mostra o título.
+ * - Exibe o título.
+ * - Possui acesso à seleção de aventuras.
  *
  * Futuramente:
- * - Botão para iniciar uma aventura.
- * - Botão de configurações.
+ * - Animações.
+ * - Música do menu.
+ * - Configurações.
  */
 
 
@@ -29,16 +31,17 @@ export default class MenuScene extends Phaser.Scene {
     create() {
 
 
-        // Calcula o centro da tela.
-        // Assim funciona mesmo se a resolução mudar.
+        // Descobre o centro da tela.
+        // Evitamos números fixos para funcionar em diferentes telas.
         const centerX = this.cameras.main.width / 2;
         const centerY = this.cameras.main.height / 2;
 
 
-        // Cria o título do menu.
+
+        // Título principal.
         const title = this.add.text(
             centerX,
-            centerY - 100,
+            centerY - 150,
             "SAW GAMES",
             {
                 fontSize: "64px",
@@ -47,25 +50,67 @@ export default class MenuScene extends Phaser.Scene {
         );
 
 
-        // Centraliza o texto pela sua origem.
         title.setOrigin(0.5);
 
 
 
-        // Cria uma opção inicial de menu.
-        const start = this.add.text(
+        // Criamos o texto que será usado como botão.
+        const playButton = this.add.text(
             centerX,
-            centerY + 50,
+            centerY,
             "JOGAR",
             {
-                fontSize: "32px",
+                fontSize: "36px",
                 fill: "#ffffff"
             }
         );
 
 
-        start.setOrigin(0.5);
+        playButton.setOrigin(0.5);
 
+
+
+        // Transforma o texto em um elemento clicável.
+        playButton.setInteractive();
+
+
+
+        // Quando o jogador passa o mouse por cima,
+        // mudamos a cor para indicar interação.
+        playButton.on(
+            "pointerover",
+            () => {
+
+                playButton.setColor("#ff0000");
+
+            }
+        );
+
+
+
+        // Quando o mouse sai do botão,
+        // voltamos à cor original.
+        playButton.on(
+            "pointerout",
+            () => {
+
+                playButton.setColor("#ffffff");
+
+            }
+        );
+
+
+
+        // Quando clicar ou tocar:
+        // abre a tela de escolha de aventura.
+        playButton.on(
+            "pointerdown",
+            () => {
+
+                this.scene.start("StorySelectScene");
+
+            }
+        );
 
     }
 
