@@ -21,6 +21,7 @@ import Phaser from "phaser";
 
 import DialogueSystem from "../systems/DialogueSystem";
 import InteractiveObject from "../objects/InteractiveObject";
+import GameState from "../systems/GameState";
 
 
 export default class GameScene extends Phaser.Scene {
@@ -54,6 +55,7 @@ export default class GameScene extends Phaser.Scene {
 
     create() {
 
+        this.gameState = new GameState();
         this.dialogue = new DialogueSystem(this);
 
         // Centro da tela.
@@ -99,6 +101,17 @@ export default class GameScene extends Phaser.Scene {
             centerX,
             centerY,
             "Você encontrou um objeto estranho. Talvez isso seja importante..."
+        );
+
+
+
+
+        
+        this.gameState.addItem("chave");
+
+
+        console.log(
+            this.gameState.inventory
         );
 
 
