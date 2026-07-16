@@ -19,6 +19,8 @@
 
 import Phaser from "phaser";
 
+import DialogueSystem from "../systems/DialogueSystem";
+
 
 export default class GameScene extends Phaser.Scene {
 
@@ -51,6 +53,7 @@ export default class GameScene extends Phaser.Scene {
 
     create() {
 
+        this.dialogue = new DialogueSystem(this);
 
         // Centro da tela.
         const centerX = this.cameras.main.width / 2;
@@ -113,14 +116,15 @@ export default class GameScene extends Phaser.Scene {
 
 
 
-        // Quando clicar:
         object.on(
             "pointerdown",
             () => {
 
-                console.log(
-                    "Objeto investigado!"
+
+                this.dialogue.show(
+                    "Você encontrou um objeto estranho. Talvez isso seja importante..."
                 );
+
 
             }
         );
