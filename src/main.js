@@ -15,6 +15,7 @@ import BootScene from "./scenes/BootScene";
 import PreloadScene from "./scenes/PreloadScene";
 import MenuScene from "./scenes/MenuScene";
 import StorySelectScene from "./scenes/StorySelectScene";
+import GameScene from "./scenes/GameScene";
 
 
 const config = {
@@ -54,6 +55,7 @@ const config = {
       PreloadScene,
       MenuScene,
       StorySelectScene,
+      GameScene,
   ]
 };
 

@@ -20,6 +20,8 @@ import Phaser from "phaser";
 
 export default class StorySelectScene extends Phaser.Scene {
 
+    
+
 
     constructor() {
 
@@ -134,11 +136,11 @@ export default class StorySelectScene extends Phaser.Scene {
                     () => {
 
 
-                        // Por enquanto apenas mostramos
-                        // qual aventura foi escolhida.
-                        console.log(
-                            "Aventura escolhida:",
-                            story.id
+                        this.scene.start(
+                            "GameScene",
+                            {
+                                storyId: story.id
+                            }
                         );
 
 
